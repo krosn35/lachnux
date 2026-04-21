@@ -1,0 +1,44 @@
+from pygame import mixer
+mixer.init()
+nacrh ai:        
+        global tictactow_score
+        volne_pole = [pole for pole in ["sz", "sm", "sv", "mz", "mm", "mv", "jz", "jm", "jv"] if getattr(self, pole) == 0]
+        if len(volne_pole) > 0:
+            tah_pocitace = random.choice(volne_pole)
+            setattr(self, tah_pocitace, 2)
+            setattr(self, f"text{tah_pocitace}", "O")
+            getattr(self, f"btn{tah_pocitace}").config(text=getattr(self, f"text{tah_pocitace}"))
+        #kontrola výhry
+        vitez = self.kontrola_vyhry()
+        if vitez == 1:
+            tictactow_score += 1
+            self.score.config(text=f"Skóre: {tictactow_score}")
+            self.nadpis.config(text="Vyhrál jsi!")
+            self.frame.after(2000, self.reset)
+        elif vitez == 2:
+            self.nadpis.config(text="Vyhrál počítač!")
+            self.frame.after(2000, self.reset)
+    def kontrola_vyhry(self):
+        kombinace = [
+            ["sz", "sm", "sv"],
+            ["mz", "mm", "mv"],
+            ["jz", "jm", "jv"],
+            ["sz", "mz", "jz"],
+            ["sm", "mm", "jm"],
+            ["sv", "mv", "jv"],
+            ["sz", "mm", "jv"],
+            ["sv", "mm", "jz"]
+        ]
+        for komb in kombinace:
+            hodnoty = [getattr(self, pole) for pole in komb]
+            if hodnoty == [1, 1, 1]:
+                return 1
+            elif hodnoty == [2, 2, 2]:
+                return 2
+        return 0
+    def reset(self):
+        for pole in ["sz", "sm", "sv", "mz", "mm", "mv", "jz", "jm", "jv"]:
+            setattr(self, pole, 0)
+            getattr(self, f"text{pole}").set("")
+            getattr(self, f"btn{pole}").config(text="")
+        self.nadpis.config(text="Piškvorky")
